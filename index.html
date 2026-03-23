@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operacional — Social Media</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0f;
+    --surface: #161618;
+    --surface2: #1e1e21;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #e8e6e0;
+    --muted: #7a7870;
+    --accent: #c9a96e;
+    --accent-dim: rgba(201,169,110,0.12);
+    --accent-dim2: rgba(201,169,110,0.06);
+    --green: #5db87a;
+    --green-dim: rgba(93,184,122,0.1);
+    --blue: #6b9fd4;
+    --blue-dim: rgba(107,159,212,0.1);
+    --coral: #d4745a;
+    --coral-dim: rgba(212,116,90,0.1);
+    --purple: #9b7fd4;
+    --purple-dim: rgba(155,127,212,0.1);
+    --teal: #5db8a8;
+    --teal-dim: rgba(93,184,168,0.1);
+    --font-display: 'DM Serif Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+    --r: 10px;
+    --r-lg: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* LAYOUT */
+  .shell { display: flex; min-height: 100vh; }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 220px;
+    min-width: 220px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 28px 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar-logo {
+    padding: 0 20px 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  .sidebar-logo .title {
+    font-family: var(--font-display);
+    font-size: 15px;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+
+  .sidebar-logo .sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .nav-section {
+    padding: 4px 12px;
+    margin-bottom: 4px;
+  }
+
+  .nav-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding: 0 8px;
+    margin-bottom: 4px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 13px;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+
+  .nav-item:hover { background: var(--surface2); color: var(--text); }
+  .nav-item.active { background: var(--accent-dim); color: var(--accent); }
+
+  .nav-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* MAIN */
+  .main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 40px 48px;
+    max-width: 900px;
+  }
+
+  /* SECTIONS */
+  section { margin-bottom: 60px; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--text);
+    font-style: italic;
+  }
+
+  .section-badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 20px 24px;
+    margin-bottom: 12px;
+    transition: border-color 0.2s;
+  }
+
+  .card:hover { border-color: var(--border2); }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .card-body {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 5px;
+  }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+  /* FLUXO SEMANAL */
+  .flow-week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .day-col { display: flex; flex-direction: column; gap: 6px; }
+
+  .day-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .day-task {
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+    border: 1px solid transparent;
+  }
+
+  /* PROMPT BLOCK */
+  .prompt-block {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 16px 20px;
+    margin-top: 10px;
+    position: relative;
+  }
+
+  .prompt-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .prompt-text {
+    font-size: 12.5px;
+    color: #b8b4aa;
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  .prompt-text mark {
+    background: var(--accent-dim);
+    color: var(--accent);
+    border-radius: 3px;
+    padding: 0 3px;
+    font-style: normal;
+  }
+
+  .copy-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11px;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: var(--font-body);
+    transition: all 0.15s;
+  }
+
+  .copy-btn:hover { border-color: var(--border2); color: var(--text); }
+
+  /* SKILL CARD */
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 18px 22px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 16px;
+    transition: border-color 0.2s;
+  }
+
+  .skill-card:hover { border-color: var(--border2); }
+
+  .skill-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .skill-content { flex: 1; }
+
+  .skill-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+
+  .skill-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 8px;
+  }
+
+  .skill-meta {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .chip {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border2);
+    color: var(--muted);
+  }
+
+  /* XQUADS TABLE */
+  .squads-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .squad-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 14px 16px;
+    transition: border-color 0.2s;
+  }
+
+  .squad-card:hover { border-color: var(--border2); }
+
+  .squad-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .squad-desc {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+
+  .squad-agents {
+    font-size: 10px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* HIGHLIGHT ROW */
+  .highlight-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .highlight-box {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 16px;
+    text-align: center;
+  }
+
+  .highlight-num {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-style: italic;
+    margin-bottom: 4px;
+  }
+
+  .highlight-label {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 0;
+  }
+
+  /* STEP LIST */
+  .step-list { list-style: none; }
+
+  .step-item {
+    display: flex;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .step-item:last-child { border-bottom: none; }
+
+  .step-num {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-style: italic;
+    color: var(--accent);
+    min-width: 24px;
+    line-height: 1;
+    padding-top: 2px;
+  }
+
+  .step-content { flex: 1; }
+
+  .step-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+
+  .step-desc {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* PROFILE TABLE */
+  .profile-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .profile-table th {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .profile-table td {
+    padding: 12px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .profile-table tr:last-child td { border-bottom: none; }
+
+  .profile-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+  }
+
+  /* TASKS */
+  .tasks-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .cycle-label {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .cycle-label span {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .reset-btn {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 12px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    transition: all 0.15s;
+  }
+
+  .reset-btn:hover { color: var(--coral); border-color: var(--coral); }
+
+  .progress-bar-wrap {
+    background: var(--surface2);
+    border-radius: 4px;
+    height: 4px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 4px;
+    transition: width 0.4s ease;
+  }
+
+  .progress-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .week-block { margin-bottom: 28px; }
+
+  .week-title {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .task-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    margin-bottom: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .task-row:hover { border-color: var(--border2); background: var(--surface2); }
+
+  .task-row.done {
+    opacity: 0.5;
+    background: var(--surface2);
+  }
+
+  .task-row.done .task-name { text-decoration: line-through; color: var(--muted); }
+
+  .task-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1.5px solid var(--border2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s;
+    font-size: 11px;
+  }
+
+  .task-row.done .task-check {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+
+  .task-info { flex: 1; }
+
+  .task-day {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1px;
+  }
+
+  .task-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    transition: all 0.15s;
+  }
+
+  .task-tool {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+    flex-shrink: 0;
+    max-width: 160px;
+  }
+
+  .task-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-top: 2px;
+  }
+
+  /* ROTEIROS */
+  .roteiro-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 18px 20px;
+    margin-bottom: 10px;
+    transition: border-color 0.15s;
+  }
+
+  .roteiro-card:hover { border-color: var(--border2); }
+
+  .roteiro-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .roteiro-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    flex: 1;
+  }
+
+  .roteiro-meta {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: flex;
+    gap: 12px;
+  }
+
+  .roteiro-preview {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.6;
+    white-space: pre-wrap;
+    max-height: 80px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 12px;
+  }
+
+  .roteiro-tasks-mini {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .rtask-pill {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .rtask-pill.done {
+    background: var(--green-dim);
+    border-color: rgba(93,184,122,0.3);
+    color: var(--green);
+    text-decoration: line-through;
+  }
+
+  .roteiro-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn-sm {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--muted);
+    cursor: pointer;
+    font-family: var(--font-body);
+    transition: all 0.15s;
+  }
+
+  .btn-sm:hover { border-color: var(--border2); color: var(--text); }
+  .btn-sm.danger:hover { border-color: var(--coral); color: var(--coral); }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-size: 13px;
+    border: 1px dashed var(--border);
+    border-radius: var(--r-lg);
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .main { padding: 24px 20px; }
+    .flow-week { grid-template-columns: repeat(4, 1fr); }
+    .grid-2, .grid-3, .squads-grid { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <div class="title">Operacional SM</div>
+      <div class="sub">3 perfis · Eduarda Piza</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Visão geral</div>
+      <a class="nav-item active" href="#perfis">
+        <span class="nav-dot" style="background:#c9a96e"></span> Perfis ativos
+      </a>
+      <a class="nav-item" href="#fluxo">
+        <span class="nav-dot" style="background:#5db87a"></span> Fluxo quinzenal
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Criação</div>
+      <a class="nav-item" href="#planejamento">
+        <span class="nav-dot" style="background:#6b9fd4"></span> Planejamento
+      </a>
+      <a class="nav-item" href="#conteudo">
+        <span class="nav-dot" style="background:#9b7fd4"></span> Conteúdo
+      </a>
+      <a class="nav-item" href="#copy">
+        <span class="nav-dot" style="background:#d4745a"></span> Copy & hooks
+      </a>
+      <a class="nav-item" href="#edicao">
+        <span class="nav-dot" style="background:#5db8a8"></span> Edição
+      </a>
+      <a class="nav-item" href="#roteiros">
+        <span class="nav-dot" style="background:#c9a96e"></span> Meus roteiros
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Análise</div>
+      <a class="nav-item" href="#metricas">
+        <span class="nav-dot" style="background:#5db8a8"></span> Métricas
+      </a>
+      <a class="nav-item" href="#relatorio">
+        <span class="nav-dot" style="background:#c9a96e"></span> Relatório mensal
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Ferramentas</div>
+      <a class="nav-item" href="#skills">
+        <span class="nav-dot" style="background:#5db87a"></span> Skills (.skill)
+      </a>
+      <a class="nav-item" href="#prompts">
+        <span class="nav-dot" style="background:#6b9fd4"></span> Banco de prompts
+      </a>
+      <a class="nav-item" href="#xquads">
+        <span class="nav-dot" style="background:#9b7fd4"></span> Xquads
+      </a>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- PERFIS -->
+    <section id="perfis">
+      <div class="section-header">
+        <h2 class="section-title">Perfis ativos</h2>
+        <span class="section-badge tag" style="background:var(--accent-dim);color:var(--accent)">3 clientes</span>
+      </div>
+
+      <!-- AGROCARNES -->
+      <div class="card" style="border-left: 3px solid #c9a96e; margin-bottom:16px">
+        <div class="card-header">
+          <span style="width:10px;height:10px;border-radius:50%;background:#c9a96e;display:inline-block;flex-shrink:0"></span>
+          <span class="card-title" style="font-size:15px">Agrocarnes</span>
+          <span class="tag" style="background:var(--accent-dim);color:var(--accent);margin-left:auto">Açougue · Londrina</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--muted);margin-bottom:14px">
+          <strong style="color:var(--text)">Objetivo:</strong> Aumentar vendas e LTV
+        </div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Entregas contratuais mensais</div>
+        <div class="grid-2" style="gap:8px">
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 14px">
+            <div style="font-size:20px;font-weight:600;color:var(--accent)">~52</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px">Stories por mês<br><span style="font-size:10px">2/dia (exceto seg: 1/dia)</span></div>
+          </div>
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 14px">
+            <div style="font-size:20px;font-weight:600;color:var(--purple)">8</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px">Posts por mês<br><span style="font-size:10px">2 por semana (carrossel ou único)</span></div>
+          </div>
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 14px">
+            <div style="font-size:20px;font-weight:600;color:var(--blue)">4</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px">Reels por mês<br><span style="font-size:10px">1 por semana</span></div>
+          </div>
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 14px">
+            <div style="font-size:20px;font-weight:600;color:var(--teal)">1</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px">Relatório mensal<br><span style="font-size:10px">Final do mês</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- O TROPEIRO -->
+      <div class="card" style="border-left: 3px solid #6b9fd4; margin-bottom:16px">
+        <div class="card-header">
+          <span style="width:10px;height:10px;border-radius:50%;background:#6b9fd4;display:inline-block;flex-shrink:0"></span>
+          <span class="card-title" style="font-size:15px">O Tropeiro</span>
+          <span class="tag" style="background:var(--blue-dim);color:var(--blue);margin-left:auto">Restaurante Mineiro · Londrina</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--muted);margin-bottom:14px">
+          <strong style="color:var(--text)">Objetivo:</strong> Atrair e aumentar fluxo para o salão
+        </div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Entregas contratuais mensais</div>
+        <div class="grid-2" style="gap:8px">
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 14px">
+            <div style="font-size:20px;font-weight:600;color:var(--blue)">~30</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px">Stories por mês<br><span style="font-size:10px">1 por dia</span></div>
+          </div>
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 14px">
+            <div style="font-size:20px;font-weight:600;color:var(--purple)">4</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px">Posts por mês<br><span style="font-size:10px">1 por semana (carrossel ou único)</span></div>
+          </div>
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 14px">
+            <div style="font-size:20px;font-weight:600;color:var(--accent)">2</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px">Reels por mês<br><span style="font-size:10px">1 a cada 15 dias</span></div>
+          </div>
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 14px">
+            <div style="font-size:20px;font-weight:600;color:var(--teal)">1</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px">Relatório mensal<br><span style="font-size:10px">Final do mês</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MEU PERFIL -->
+      <div class="card" style="border-left: 3px solid #9b7fd4">
+        <div class="card-header">
+          <span style="width:10px;height:10px;border-radius:50%;background:#9b7fd4;display:inline-block;flex-shrink:0"></span>
+          <span class="card-title" style="font-size:15px">Meu perfil</span>
+          <span class="tag" style="background:var(--purple-dim);color:var(--purple);margin-left:auto">Social media · Marketing</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--muted);margin-bottom:14px">
+          <strong style="color:var(--text)">Objetivo:</strong> Autoridade + captação de novos clientes
+        </div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.7">
+          Sem contrato fixo — produção conforme estratégia pessoal.
+          <span class="chip" style="margin-left:6px">Reels</span>
+          <span class="chip">Carrossel</span>
+          <span class="chip">Stories</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLUXO QUINZENAL -->
+    <section id="fluxo">
+      <div class="section-header">
+        <h2 class="section-title">Fluxo quinzenal</h2>
+        <span class="section-badge tag" style="background:var(--green-dim);color:var(--green)">como você já trabalha</span>
+      </div>
+
+      <p style="font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.7">
+        Seu ciclo natural é de 15 dias: planejamento → produção escrita → captação visual → agendamento.
+        Marque cada tarefa conforme conclui. O progresso fica salvo mesmo fechando o navegador.
+      </p>
+
+      <!-- HEADER DAS TASKS -->
+      <div class="tasks-header">
+        <div>
+          <div class="progress-label" id="progress-label">0 de 10 tarefas concluídas</div>
+          <div class="progress-bar-wrap" style="width:220px">
+            <div class="progress-bar-fill" id="progress-bar" style="width:0%"></div>
+          </div>
+        </div>
+        <button class="reset-btn" onclick="resetCycle()">↺ Novo ciclo</button>
+      </div>
+
+      <!-- SEMANA 1 -->
+      <div class="week-block">
+        <div class="week-title">Semana 1 — Planejamento e produção escrita</div>
+
+        <div class="task-row" id="t1" onclick="toggleTask('t1')">
+          <div class="task-check" id="chk-t1"></div>
+          <div class="task-info">
+            <div class="task-day">Segunda</div>
+            <div class="task-name">Pauta semanal — 3 perfis</div>
+          </div>
+          <div class="task-tool">
+            <div>Prompt: Planejamento semanal</div>
+            <span class="task-tag" style="background:var(--accent-dim);color:var(--accent)">planejamento</span>
+          </div>
+        </div>
+
+        <div class="task-row" id="t2" onclick="toggleTask('t2')">
+          <div class="task-check" id="chk-t2"></div>
+          <div class="task-info">
+            <div class="task-day">Terça</div>
+            <div class="task-name">Roteiros de Reels — 3 perfis</div>
+          </div>
+          <div class="task-tool">
+            <div>Skill: roteiro-pauta-quente</div>
+            <span class="task-tag" style="background:var(--purple-dim);color:var(--purple)">criação</span>
+          </div>
+        </div>
+
+        <div class="task-row" id="t3" onclick="toggleTask('t3')">
+          <div class="task-check" id="chk-t3"></div>
+          <div class="task-info">
+            <div class="task-day">Quarta</div>
+            <div class="task-name">Legendas e copies</div>
+          </div>
+          <div class="task-tool">
+            <div>Skill: avoid-ai-writing</div>
+            <span class="task-tag" style="background:var(--blue-dim);color:var(--blue)">copy</span>
+          </div>
+        </div>
+
+        <div class="task-row" id="t4" onclick="toggleTask('t4')">
+          <div class="task-check" id="chk-t4"></div>
+          <div class="task-info">
+            <div class="task-day">Quinta</div>
+            <div class="task-name">Carrosséis HTML</div>
+          </div>
+          <div class="task-tool">
+            <div>Skill: carrossel-instagram</div>
+            <span class="task-tag" style="background:var(--green-dim);color:var(--green)">design</span>
+          </div>
+        </div>
+
+        <div class="task-row" id="t5" onclick="toggleTask('t5')">
+          <div class="task-check" id="chk-t5"></div>
+          <div class="task-info">
+            <div class="task-day">Sexta</div>
+            <div class="task-name">Revisão geral de todos os textos</div>
+          </div>
+          <div class="task-tool">
+            <div>Skill: avoid-ai-writing</div>
+            <span class="task-tag" style="background:var(--teal-dim);color:var(--teal)">revisão</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEMANA 2 -->
+      <div class="week-block">
+        <div class="week-title">Semana 2 — Captação, agendamento e análise</div>
+
+        <div class="task-row" id="t6" onclick="toggleTask('t6')">
+          <div class="task-check" id="chk-t6"></div>
+          <div class="task-info">
+            <div class="task-day">Segunda</div>
+            <div class="task-name">Fotos e vídeos — gravação</div>
+          </div>
+          <div class="task-tool">
+            <div>Roteiro pronto em mãos</div>
+            <span class="task-tag" style="background:var(--accent-dim);color:var(--accent)">captação</span>
+          </div>
+        </div>
+
+        <div class="task-row" id="t7" onclick="toggleTask('t7')">
+          <div class="task-check" id="chk-t7"></div>
+          <div class="task-info">
+            <div class="task-day">Terça</div>
+            <div class="task-name">Cortes de vídeo para Reels</div>
+          </div>
+          <div class="task-tool">
+            <div>Skill: cortes-de-video</div>
+            <span class="task-tag" style="background:var(--purple-dim);color:var(--purple)">edição</span>
+          </div>
+        </div>
+
+        <div class="task-row" id="t8" onclick="toggleTask('t8')">
+          <div class="task-check" id="chk-t8"></div>
+          <div class="task-info">
+            <div class="task-day">Quarta</div>
+            <div class="task-name">Agendamento — 15 dias à frente</div>
+          </div>
+          <div class="task-tool">
+            <div>Buffer / Meta Business Suite</div>
+            <span class="task-tag" style="background:var(--blue-dim);color:var(--blue)">agendamento</span>
+          </div>
+        </div>
+
+        <div class="task-row" id="t9" onclick="toggleTask('t9')">
+          <div class="task-check" id="chk-t9"></div>
+          <div class="task-info">
+            <div class="task-day">Quinta</div>
+            <div class="task-name">Análise de métricas — 3 perfis</div>
+          </div>
+          <div class="task-tool">
+            <div>Skill: analise-instagram</div>
+            <span class="task-tag" style="background:var(--green-dim);color:var(--green)">análise</span>
+          </div>
+        </div>
+
+        <div class="task-row" id="t10" onclick="toggleTask('t10')">
+          <div class="task-check" id="chk-t10"></div>
+          <div class="task-info">
+            <div class="task-day">Sexta</div>
+            <div class="task-name">Ajustar próximo ciclo com os dados</div>
+          </div>
+          <div class="task-tool">
+            <div>Análise → nova pauta</div>
+            <span class="task-tag" style="background:var(--teal-dim);color:var(--teal)">estratégia</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:14px 18px;font-size:12.5px;color:var(--muted);line-height:1.7">
+        <strong style="color:var(--text)">O gargalo real:</strong> você já tem disciplina de calendário. O que falta é qualidade estratégica na pauta.
+        Use o prompt de planejamento semanal ANTES de escrever qualquer roteiro — isso corta pelo menos 40% do tempo na produção escrita porque você chega na escrita com direção clara.
+      </div>
+    </section>
+
+    <!-- PLANEJAMENTO -->
+    <section id="planejamento">
+      <div class="section-header">
+        <h2 class="section-title">Planejamento de conteúdo</h2>
+        <span class="section-badge tag" style="background:var(--blue-dim);color:var(--blue)">1× por ciclo</span>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag" style="background:var(--blue-dim);color:var(--blue)">Pauta semanal</span>
+          <span class="card-title">Planejamento 7 dias — @daniirramoss</span>
+        </div>
+        <div class="card-body">Use para cada perfil separadamente. Adapte o nicho, seguidores e objetivo de cada cliente.</div>
+        <div class="prompt-block">
+          <div class="prompt-label">Prompt</div>
+          <button class="copy-btn" onclick="copyText(this)">Copiar</button>
+          <div class="prompt-text">
+            Você é um social media especialista em crescimento orgânico no Instagram para o nicho de <mark>[nicho do perfil]</mark>. Meu perfil tem <mark>[seguidores]</mark> seguidores e meu público é composto por <mark>[descrição do público]</mark>. Meu objetivo nos próximos 30 dias é <mark>[objetivo]</mark>. Crie um plano de conteúdo para os próximos 7 dias com: formato de cada publicação (Reels, carrossel ou Stories), tema central, gancho pronto para usar e melhor horário de postagem. Seja direto e entregue pronto para executar.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag" style="background:var(--accent-dim);color:var(--accent)">Tendências</span>
+          <span class="card-title">Pautas em alta do nicho — Skill 03 @catiacreator</span>
+        </div>
+        <div class="card-body">Use antes de escrever roteiros para garantir relevância. Roda uma vez por ciclo.</div>
+        <div class="prompt-block">
+          <div class="prompt-label">Prompt A — Descobrir tendências</div>
+          <button class="copy-btn" onclick="copyText(this)">Copiar</button>
+          <div class="prompt-text">
+            Quais são os temas e perguntas mais em alta agora no nicho de <mark>[nicho]</mark>? Quero: 5 a 8 ideias de conteúdo com potencial de alto alcance. Para cada ideia: porque está em alta e que formato funciona melhor. Ordena da mais urgente para a mais evergreen. O meu perfil: <mark>[quem você é e para quem cria]</mark>.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag" style="background:var(--green-dim);color:var(--green)">Anti-saturação</span>
+          <span class="card-title">10 ideias que quebram padrões — @orodolfosouza</span>
+        </div>
+        <div class="card-body">Use quando sentir que o perfil está repetitivo ou com queda de alcance.</div>
+        <div class="prompt-block">
+          <div class="prompt-label">Prompt</div>
+          <button class="copy-btn" onclick="copyText(this)">Copiar</button>
+          <div class="prompt-text">
+            Atue como estrategista sênior de crescimento no Instagram. Analise meu nicho, identifique os 7 padrões mais saturados e crie 10 ideias que quebrem esses padrões sem perder aderência ao algoritmo. Para cada ideia: conceito, hook, formato ideal, por que parece nova, por que geraria salvamentos ou compartilhamentos. Nicho: <mark>[nicho]</mark> / Público: <mark>[público]</mark> / Objetivo: <mark>[objetivo]</mark>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMPT INTEGRADOR -->
+      <div class="card" style="border:1px solid rgba(201,169,110,0.3)">
+        <div class="card-header">
+          <span class="tag" style="background:var(--accent-dim);color:var(--accent)">★ Integrador</span>
+          <span class="card-title">Roteiro personalizado por perfil — junta os 3 inputs</span>
+        </div>
+        <div class="card-body" style="margin-bottom:10px">
+          Use depois de rodar os 3 prompts de planejamento. Cole os resultados aqui e peça um roteiro completo já personalizado para o perfil específico. Elimina o retrabalho de adaptar manualmente.
+        </div>
+        <div class="prompt-block">
+          <div class="prompt-label">Como usar: cole os 3 outputs abaixo e envie</div>
+          <button class="copy-btn" onclick="copyText(this)">Copiar</button>
+          <div class="prompt-text">
+            Você é um estrategista de conteúdo sênior para Instagram. Vou te passar 3 inputs que já tenho prontos e quero que você os una em roteiros personalizados e prontos para executar. Perfil: <mark>[nome do perfil]</mark>. Nicho: <mark>[nicho]</mark>. Tom de voz: <mark>[tom]</mark>. Público: <mark>[público]</mark>. Objetivo do mês: <mark>[objetivo]</mark>. INPUT 1 — Plano semanal: <mark>[cole aqui o resultado do prompt de planejamento semanal]</mark>. INPUT 2 — Pautas em alta do nicho: <mark>[cole aqui o resultado do prompt de tendências]</mark>. INPUT 3 — Ideias que quebram padrões: <mark>[cole aqui o resultado do prompt anti-saturação]</mark>. Com base nesses 3 inputs, entregue: 1 roteiro de Reel (30-60s) pronto para gravar, 1 roteiro de carrossel (slide a slide), 1 post estático (texto da arte + legenda), e para cada um: hook, legenda e CTA já no tom do perfil. Não repita ideias. Priorize o que tem maior potencial de alcance dado o objetivo do perfil.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTEÚDO -->
+    <section id="conteudo">
+      <div class="section-header">
+        <h2 class="section-title">Criação de conteúdo</h2>
+        <span class="section-badge tag" style="background:var(--purple-dim);color:var(--purple)">produção escrita</span>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag" style="background:var(--purple-dim);color:var(--purple)">Roteiro</span>
+          <span class="card-title">Reels com gancho e roteiro — @daniirramoss</span>
+        </div>
+        <div class="card-body">Estrutura: Gancho (0-3s) → Autoridade (3-5s) → Valor (5-30s) → Resultado (30-35s) → CTA (35-40s)</div>
+        <div class="prompt-block">
+          <div class="prompt-label">Prompt</div>
+          <button class="copy-btn" onclick="copyText(this)">Copiar</button>
+          <div class="prompt-text">
+            Você é um roteirista de Reels para Instagram especializado no nicho de <mark>[nicho]</mark>. Crie um roteiro completo de Reels de <mark>[15 / 30 / 60 segundos]</mark> sobre o tema <mark>[tema]</mark>. Meu tom de comunicação é <mark>[tom]</mark>. Use a seguinte estrutura: Gancho (0-3s), Autoridade (3-5s), Valor (5-30s), Resultado (30-35s), CTA (35-40s). O CTA deve ser <mark>[CTA desejado]</mark>. Entregue o roteiro pronto para gravar, com indicações de corte e texto de apoio para a tela se necessário.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag" style="background:var(--green-dim);color:var(--green)">Roteiro + Skill</span>
+          <span class="card-title">Roteiro da pauta quente — Skill roteiro-pauta-quente</span>
+        </div>
+        <div class="card-body">Anexe o arquivo roteiro-pauta-quente.skill e use o Prompt B da Skill 03. Entrega .docx formatado.</div>
+        <div class="prompt-block">
+          <div class="prompt-label">Prompt B — Gerar roteiro</div>
+          <button class="copy-btn" onclick="copyText(this)">Copiar</button>
+          <div class="prompt-text">
+            Cria um roteiro para um <mark>[Reel de 30 / 60 segundos]</mark> sobre: <mark>[tema escolhido]</mark>. Estrutura obrigatória: 1. HOOK (primeiros 3 segundos) — frase que para o scroll. 2. CONTEXTO (10 segundos) — porque isto importa para a audiência. 3. DESENVOLVIMENTO — os pontos principais de forma direta. 4. CALL-TO-ACTION — o que quero que a pessoa faça no final. Tom: direto, sem motivacional, fala como se fosses a uma amiga. Audiência: <mark>[descreve quem vai ver]</mark>. Evita: frases genéricas, palavras como "incrível", "transformador", "jornada".
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag" style="background:var(--blue-dim);color:var(--blue)">Faceless</span>
+          <span class="card-title">Conteúdo em 3 formatos — @orodolfosouza Prompt 3</span>
+        </div>
+        <div class="card-body">Para criar carrossel, reel só com texto e post visual sem fala a partir de uma ideia.</div>
+        <div class="prompt-block">
+          <div class="prompt-label">Prompt</div>
+          <button class="copy-btn" onclick="copyText(this)">Copiar</button>
+          <div class="prompt-text">
+            Atue como estrategista de conteúdo faceless para Instagram. Transforme esta ideia em 3 versões: carrossel, reel só com texto e post visual sem fala. Não use rosto, voz, trends nem edição complexa. Para cada versão, entregue: estrutura, texto na tela, direção visual, legenda e CTA. Ideia: <mark>[ideia]</mark> / Público: <mark>[público]</mark> / Objetivo: <mark>[objetivo]</mark>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag" style="background:var(--teal-dim);color:var(--teal)">1 texto → 3 formatos</span>
+          <span class="card-title">Reaproveitamento de conteúdo — @catiacreator</span>
+        </div>
+        <div class="card-body">Transforma um texto em script de 7s para Reels, carrossel de 5 slides e post estático. Zero desperdício.</div>
+        <div class="prompt-block">
+          <div class="prompt-label">Prompt</div>
+          <button class="copy-btn" onclick="copyText(this)">Copiar</button>
+          <div class="prompt-text">
+            Pega neste texto <mark>[cola o texto]</mark> e transforma em: 1) script de 7 segundos para Reels, 2) carrossel de 5 slides, 3) post estático com frase de impacto. Adapta a linguagem e o formato para cada um.
+          </div>
+        </div>
+      </div>
+
+      <!-- ROTEIRO DE CARROSSEL -->
+      <div class="card">
+        <div class="card-header">
+          <span class="tag" style="background:var(--accent-dim);color:var(--accent)">Carrossel</span>
+          <span class="card-title">Roteiro completo de carrossel</span>
+        </div>
+        <div class="card-body">Entrega slide a slide: capa com hook, slides de conteúdo e slide de CTA. Pronto para montar no Canva.</div>
+        <div class="prompt-block">
+          <div class="prompt-label">Prompt</div>
+          <button class="copy-btn" onclick="copyText(this)">Copiar</button>
+          <div class="prompt-text">
+            Você é um estrategista de conteúdo para Instagram especializado no nicho de <mark>[nicho]</mark>. Crie um roteiro completo de carrossel sobre o tema <mark>[tema]</mark> para o perfil <mark>[nome do perfil / @]</mark>. Entregue slide por slide com: texto exato de cada slide (máximo 12 palavras por slide), indicação visual (o que mostrar na imagem ou fundo), e lógica de progressão do carrossel. Estrutura obrigatória: Slide 1 (capa/hook que pare o scroll), Slides 2 a 6 (desenvolvimento do conteúdo, 1 ideia por slide), Slide final (CTA claro). Tom: <mark>[tom do perfil]</mark>. Público: <mark>[público]</mark>. Objetivo do post: <mark>[engajamento / salvamento / conversão]</mark>. Ao final, entregue também a legenda completa e 5 hashtags.
+          </div>
+        </div>
+      </div>
+
+      <!-- POST ÚNICO -->
+      <div class="card">
+        <div class="card-header">
+          <span class="tag" style="background:var(--blue-dim);color:var(--blue)">Post único</span>
+          <span class="card-title">Roteiro de post estático / imagem única</span>
+        </div>
+        <div class="card-body">Para posts de feed com imagem única. Entrega: texto da arte, legenda e sugestão visual para o Canva.</div>
+        <div class="prompt-block">
+          <div class="prompt-label">Prompt</div>
+          <button class="copy-btn" onclick="copyText(this)">Copiar</button>
+          <div class="prompt-text">
+            Você é um estrategista de conteúdo para Instagram. Crie um post estático (imagem única) para o perfil <mark>[nome do perfil]</mark> no nicho de <mark>[nicho]</mark> sobre o tema <mark>[tema]</mark>. Entregue: 1) Texto da arte: frase de impacto com máximo 8 palavras para colocar na imagem. 2) Direção visual: o que mostrar na imagem, paleta de cores, estilo sugerido para o Canva. 3) Legenda completa: abertura com hook, desenvolvimento em 2-3 parágrafos curtos e CTA direto. 4) 5 hashtags relevantes. Tom: <mark>[tom do perfil]</mark>. Público: <mark>[público]</mark>.
+          </div>
+        </div>
+      </div>
+
+      <!-- ROTEIRO DE STORY -->
+      <div class="card">
+        <div class="card-header">
+          <span class="tag" style="background:var(--teal-dim);color:var(--teal)">Stories</span>
+          <span class="card-title">Sequência de stories</span>
+        </div>
+        <div class="card-body">Para quando precisar de stories estratégicos além dos do dia a dia. Entrega sequência de 3 a 5 stories.</div>
+        <div class="prompt-block">
+          <div class="prompt-label">Prompt</div>
+          <button class="copy-btn" onclick="copyText(this)">Copiar</button>
+          <div class="prompt-text">
+            Crie uma sequência de stories para o Instagram do perfil <mark>[nome do perfil]</mark> no nicho de <mark>[nicho]</mark> com o objetivo de <mark>[objetivo: engajar / vender / informar / aquecer audiência]</mark> sobre o tema <mark>[tema]</mark>. Entregue de 3 a 5 stories em sequência lógica, cada um com: texto exato da tela (máximo 15 palavras), tipo de mídia sugerida (foto, vídeo, boomerang, enquete), recurso interativo se aplicável (enquete, caixinha de pergunta, contagem regressiva) e o que deve acontecer depois (próximo story ou link). Tom: <mark>[tom do perfil]</mark>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COPY & HOOKS -->
+    <section id="copy">
+      <div class="section-header">
+        <h2 class="section-title">Copy & hooks</h2>
+        <span class="section-badge tag" style="background:var(--coral-dim);color:var(--coral)">antes de qualquer post</span>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag" style="background:var(--coral-dim);color:var(--coral)">Hooks</span>
+          <span class="card-title">15 hooks por intenção — @orodolfosouza Prompt 2 + Skill hooks-magneticos</span>
+        </div>
+        <div class="card-body">Gera hooks divididos em: curiosidade, contrarian, tensão emocional, especificidade e autoridade sutil.</div>
+        <div class="prompt-block">
+          <div class="prompt-label">Prompt rápido (Skill hooks-magneticos)</div>
+          <button class="copy-btn" onclick="copyText(this)">Copiar</button>
+          <div class="prompt-text">
+            Preciso de hooks para um conteúdo sobre: <mark>[tema em 1 frase]</mark>. O meu nicho: <mark>[nicho]</mark>. Formato do conteúdo: <mark>[Reel / Carrossel / Post estático]</mark>. Objetivo do post: <mark>[crescimento / autoridade / venda / conexão]</mark>. Gera 3 hooks para cada intenção: ATRAÇÃO, AUTORIDADE, CONEXÃO e VENDA. Regras: máximo 2 linhas por hook, sem emojis, linguagem direta sem motivacional.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag" style="background:var(--accent-dim);color:var(--accent)">Posicionamento</span>
+          <span class="card-title">Autoridade sem guru — @orodolfosouza Prompt 5</span>
+        </div>
+        <div class="card-body">Reescreve qualquer copy para transmitir competência sem ostentar números ou soar arrogante.</div>
+        <div class="prompt-block">
+          <div class="prompt-label">Prompt</div>
+          <button class="copy-btn" onclick="copyText(this)">Copiar</button>
+          <div class="prompt-text">
+            Atue como especialista em posicionamento de marca. Reescreva meu conteúdo para transmitir competência e autoridade sem parecer guru, sem ostentar números e sem soar arrogante. Use linguagem precisa, confiança sutil e clareza. Entregue 3 versões: elegante, direta e premium. Conteúdo: <mark>[cole o texto]</mark> / Público: <mark>[público]</mark> / Voz da marca: <mark>[voz]</mark>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag" style="background:var(--green-dim);color:var(--green)">Retenção</span>
+          <span class="card-title">Otimizar para salvamentos — @orodolfosouza Prompt 4</span>
+        </div>
+        <div class="card-body">Reescreve para maximizar tempo de consumo, taxa de conclusão, salvamentos e compartilhamentos.</div>
+        <div class="prompt-block">
+          <div class="prompt-label">Prompt</div>
+          <button class="copy-btn" onclick="copyText(this)">Copiar</button>
+          <div class="prompt-text">
+            Atue como especialista em retenção no Instagram. Reescreva este conteúdo para maximizar tempo de consumo, taxa de conclusão, salvamentos e compartilhamentos. Faça cada linha puxar a próxima, elimine partes fracas e mantenha um tom natural, afiado e não promocional. Depois explique rapidamente por que a nova versão está melhor. Conteúdo: <mark>[cole o texto]</mark> / Voz: <mark>[voz]</mark> / Público: <mark>[público]</mark>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDIÇÃO -->
+    <section id="edicao">
+      <div class="section-header">
+        <h2 class="section-title">Edição</h2>
+        <span class="section-badge tag" style="background:var(--teal-dim);color:var(--teal)">CapCut · Canva</span>
+      </div>
+
+      <p style="font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.7">
+        Fluxo de edição depois que o conteúdo escrito está aprovado. Siga a ordem: vídeo primeiro, arte depois.
+      </p>
+
+      <!-- VÍDEO -->
+      <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Vídeo — CapCut</div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag" style="background:var(--purple-dim);color:var(--purple)">Reels</span>
+          <span class="card-title">Checklist de edição de Reels no CapCut</span>
+        </div>
+        <ul class="step-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <div class="step-content">
+              <div class="step-title">Importar e cortar</div>
+              <div class="step-desc">Importe o vídeo bruto. Corte o início (remova hesitações) e o final (após o CTA). Use a Skill cortes-de-video se o vídeo for longo.</div>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <div class="step-content">
+              <div class="step-title">Texto na tela</div>
+              <div class="step-desc">Adicione o hook como texto nos primeiros 3 segundos. Use fonte grande, bold, centro da tela. Adicione legendas automáticas e revise erros.</div>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <div class="step-content">
+              <div class="step-title">Áudio</div>
+              <div class="step-desc">Ajuste volume do áudio original. Adicione música de fundo no volume 10-15% (não pode cobrir a voz). Verifique se o som está limpo nos primeiros 3 segundos.</div>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">4</span>
+            <div class="step-content">
+              <div class="step-title">Ritmo e cortes</div>
+              <div class="step-desc">Remova pausas longas entre falas. Troque de cena ou adicione B-roll quando o assunto mudar. Ideal: troca de cena a cada 3-5 segundos.</div>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">5</span>
+            <div class="step-content">
+              <div class="step-title">Exportar</div>
+              <div class="step-desc">Resolução: 1080x1920 (9:16). Qualidade: alta. Formato: MP4. Salvar na pasta do cliente antes de postar.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag" style="background:var(--blue-dim);color:var(--blue)">Cortes automáticos</span>
+          <span class="card-title">Usar Skill cortes-de-video para vídeos longos</span>
+        </div>
+        <div class="card-body">
+          Quando tiver vídeos de entrevista, bastidores ou gravações longas: anexe a Skill cortes-de-video, envie o arquivo de vídeo. Ela transcreve, identifica os melhores trechos e entrega os arquivos .mp4 cortados prontos para editar no CapCut.
+        </div>
+        <div class="prompt-block">
+          <div class="prompt-label">Prompt de apoio — dicas de edição por corte</div>
+          <button class="copy-btn" onclick="copyText(this)">Copiar</button>
+          <div class="prompt-text">
+            Para cada corte que você identificou, me dê dicas de edição específicas para o CapCut: onde adicionar texto na tela, sugestão de música pelo mood do trecho, onde acelerar ou desacelerar, e se precisa de B-roll. Nicho do perfil: <mark>[nicho]</mark>. Tom: <mark>[tom]</mark>.
+          </div>
+        </div>
+      </div>
+
+      <!-- IMAGENS -->
+      <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;margin-top:24px">Imagens e artes — Canva</div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag" style="background:var(--green-dim);color:var(--green)">Canva</span>
+          <span class="card-title">Checklist de criação de artes</span>
+        </div>
+        <ul class="step-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <div class="step-content">
+              <div class="step-title">Abrir o template do cliente</div>
+              <div class="step-desc">Cada cliente tem uma pasta com templates no Canva. Use sempre o template correto para manter identidade visual consistente.</div>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <div class="step-content">
+              <div class="step-title">Inserir texto do roteiro</div>
+              <div class="step-desc">Use exatamente o texto entregue pelo roteiro de carrossel ou post único. Não improvise cópias na hora da arte.</div>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <div class="step-content">
+              <div class="step-title">Fotos e imagens</div>
+              <div class="step-desc">Priorize fotos reais do cliente. Use banco de imagens do Canva só quando não tiver foto própria. Nunca misture estilos fotográficos no mesmo carrossel.</div>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">4</span>
+            <div class="step-content">
+              <div class="step-title">Revisar hierarquia visual</div>
+              <div class="step-desc">O texto principal precisa ser o maior elemento. Subtítulos menores. CTA em destaque no último slide. Fundo nunca compete com o texto.</div>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">5</span>
+            <div class="step-content">
+              <div class="step-title">Exportar</div>
+              <div class="step-desc">Carrossel: PNG, cada slide separado, 1080x1350 (4:5). Post único: PNG, 1080x1080 ou 1080x1350. Story: PNG, 1080x1920.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag" style="background:var(--accent-dim);color:var(--accent)">IA + Canva</span>
+          <span class="card-title">Prompt para gerar direção visual com IA</span>
+        </div>
+        <div class="card-body">Quando não souber como montar visualmente um post ou carrossel, use este prompt para ter direção antes de abrir o Canva.</div>
+        <div class="prompt-block">
+          <div class="prompt-label">Prompt</div>
+          <button class="copy-btn" onclick="copyText(this)">Copiar</button>
+          <div class="prompt-text">
+            Você é um diretor de arte para Instagram. Me dê uma direção visual completa para criar esta arte no Canva. Perfil: <mark>[nome do perfil]</mark>. Formato: <mark>[carrossel / post único / story]</mark>. Tema: <mark>[tema]</mark>. Identidade visual: <mark>[cores principais, estilo: minimalista / vibrante / elegante]</mark>. Entregue: paleta de cores exata (hex), tipo de foto ou ilustração sugerida, posição do texto na tela, sugestão de fonte (disponível no Canva), e o que NÃO fazer para não poluir visualmente.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROTEIROS SALVOS -->
+    <section id="roteiros">
+      <div class="section-header">
+        <h2 class="section-title">Meus roteiros</h2>
+        <span class="section-badge tag" style="background:var(--accent-dim);color:var(--accent)">salvo localmente</span>
+      </div>
+
+      <p style="font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.7">
+        Escreva e guarde seus roteiros aqui. Cada roteiro tem tasks para acompanhar o status. Tudo fica salvo no navegador.
+      </p>
+
+      <!-- ACTIONS -->
+      <div style="display:flex;gap:10px;margin-bottom:20px;align-items:center">
+        <button class="copy-btn" style="background:var(--accent-dim);border-color:rgba(201,169,110,0.3);color:var(--accent);padding:8px 16px" onclick="newRoteiro()">+ Novo roteiro</button>
+        <select id="roteiro-filter" onchange="filterRoteiros(this.value)" style="background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--muted);font-size:12px;padding:6px 10px;font-family:var(--font-body)">
+          <option value="todos">Todos os perfis</option>
+          <option value="Agrocarnes">Agrocarnes</option>
+          <option value="O Tropeiro">O Tropeiro</option>
+          <option value="Meu perfil">Meu perfil</option>
+        </select>
+      </div>
+
+      <!-- LISTA DE ROTEIROS -->
+      <div id="roteiros-list"></div>
+
+      <!-- MODAL ROTEIRO -->
+      <div id="roteiro-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:100;align-items:center;justify-content:center">
+        <div style="background:var(--surface);border:1px solid var(--border2);border-radius:16px;padding:28px;width:90%;max-width:640px;max-height:90vh;overflow-y:auto">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+            <h3 style="font-family:var(--font-display);font-style:italic;font-size:18px" id="modal-title-display">Novo roteiro</h3>
+            <button onclick="closeModal()" style="background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;line-height:1">×</button>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+            <div>
+              <div style="font-size:10px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);margin-bottom:5px">Título</div>
+              <input id="r-titulo" type="text" placeholder="Ex: Reel açougue — promoção frango" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:7px;color:var(--text);font-size:13px;padding:8px 12px;font-family:var(--font-body)">
+            </div>
+            <div>
+              <div style="font-size:10px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);margin-bottom:5px">Perfil</div>
+              <select id="r-perfil" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:7px;color:var(--text);font-size:13px;padding:8px 12px;font-family:var(--font-body)">
+                <option>Agrocarnes</option>
+                <option>O Tropeiro</option>
+                <option>Meu perfil</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+            <div>
+              <div style="font-size:10px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);margin-bottom:5px">Formato</div>
+              <select id="r-formato" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:7px;color:var(--text);font-size:13px;padding:8px 12px;font-family:var(--font-body)">
+                <option>Reel</option>
+                <option>Carrossel</option>
+                <option>Post único</option>
+                <option>Story</option>
+              </select>
+            </div>
+            <div>
+              <div style="font-size:10px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);margin-bottom:5px">Data prevista</div>
+              <input id="r-data" type="date" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:7px;color:var(--text);font-size:13px;padding:8px 12px;font-family:var(--font-body)">
+            </div>
+          </div>
+
+          <div style="margin-bottom:14px">
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);margin-bottom:5px">Roteiro</div>
+            <textarea id="r-texto" rows="8" placeholder="Cole ou escreva o roteiro aqui..." style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:7px;color:var(--text);font-size:13px;padding:10px 12px;font-family:var(--font-body);line-height:1.6;resize:vertical"></textarea>
+          </div>
+
+          <div style="margin-bottom:20px">
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Tasks de produção</div>
+            <div id="modal-tasks" style="display:flex;flex-direction:column;gap:6px"></div>
+          </div>
+
+          <div style="display:flex;gap:10px;justify-content:flex-end">
+            <button onclick="closeModal()" class="reset-btn">Cancelar</button>
+            <button onclick="saveRoteiro()" style="background:var(--accent-dim);border:1px solid rgba(201,169,110,0.3);color:var(--accent);border-radius:6px;padding:8px 20px;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-body)">Salvar roteiro</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÉTRICAS -->
+    <section id="metricas">
+      <div class="section-header">
+        <h2 class="section-title">Análise de métricas</h2>
+        <span class="section-badge tag" style="background:var(--teal-dim);color:var(--teal)">2× por mês</span>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag" style="background:var(--teal-dim);color:var(--teal)">Análise rápida</span>
+          <span class="card-title">Diagnóstico 30 dias — @daniirramoss</span>
+        </div>
+        <div class="card-body">Entrega: diagnóstico atual, maior problema nos números, plano de ação 14 dias e ação imediata.</div>
+        <div class="prompt-block">
+          <div class="prompt-label">Prompt</div>
+          <button class="copy-btn" onclick="copyText(this)">Copiar</button>
+          <div class="prompt-text">
+            Você é uma especialista em crescimento orgânico no Instagram. Vou compartilhar minhas métricas dos últimos 30 dias. Meu nicho é <mark>[nicho]</mark> e meu público-alvo é <mark>[público]</mark>. Métricas: alcance total <mark>[número]</mark>, novos seguidores <mark>[número]</mark>, visualizações de Reels <mark>[número]</mark>, taxa de crescimento <mark>[%]</mark>, tipo de conteúdo com mais alcance <mark>[formato]</mark>. Com base nesses dados, entregue: (1) diagnóstico atual, (2) maior problema visível, (3) plano de ação 14 dias, (4) ação imediata para recuperar alcance.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag" style="background:var(--green-dim);color:var(--green)">Padrões</span>
+          <span class="card-title">O que está funcionando — Skill 04 @catiacreator</span>
+        </div>
+        <div class="card-body">Cole os dados dos posts (formato tabela simples). Entrega top 3, padrões, o que evitar e 5 sugestões.</div>
+        <div class="prompt-block">
+          <div class="prompt-label">Formato dos dados (antes do prompt)</div>
+          <div class="prompt-text">
+            Post 1: "[tema]" | Reel | Alcance: 12.400 | Interações: 340 | 14 mar<br>
+            Post 2: "[tema]" | Carrossel | Alcance: 3.200 | Interações: 180 | 16 mar<br>
+            ...
+          </div>
+        </div>
+        <div class="prompt-block" style="margin-top:8px">
+          <div class="prompt-label">Prompt</div>
+          <button class="copy-btn" onclick="copyText(this)">Copiar</button>
+          <div class="prompt-text">
+            Vou partilhar os dados dos meus posts das últimas semanas. Preciso que analises e me digas: 1. Quais os 3 posts com melhor performance e o que têm em comum. 2. Quais os padrões que explicam o melhor desempenho. 3. O que devo evitar. 4. 5 sugestões de novos conteúdos baseadas no que já provou resultados. Meu nicho: <mark>[nicho]</mark>. Objetivo agora: <mark>[crescimento / mais seguidores / mais guardados]</mark>. Dados: <mark>[cole aqui]</mark>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RELATÓRIO -->
+    <section id="relatorio">
+      <div class="section-header">
+        <h2 class="section-title">Relatório mensal</h2>
+        <span class="section-badge tag" style="background:var(--accent-dim);color:var(--accent)">1× por mês · por cliente</span>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag" style="background:var(--accent-dim);color:var(--accent)">Skill</span>
+          <span class="card-title">Dashboard HTML interativo — Skill dashboard-metricas</span>
+        </div>
+        <div class="card-body">
+          Anexe o arquivo dashboard-metricas.skill. Envie prints dos insights + dados. Entrega: HTML com gráficos Chart.js, KPIs com variação %, top/bottom performers, insights em accordion e recomendações.
+        </div>
+        <ul class="step-list" style="margin-top:12px">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <div class="step-content">
+              <div class="step-title">Coletar dados</div>
+              <div class="step-desc">Prints dos insights do Instagram + dados do período. Incluir: alcance, engajamento, seguidores, top posts com link.</div>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <div class="step-content">
+              <div class="step-title">Informar identidade visual</div>
+              <div class="step-desc">Cor primária (hex), cor secundária, nome do cliente, logo se tiver. O dashboard vai usar as cores da marca.</div>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <div class="step-content">
+              <div class="step-title">Gerar e iterar</div>
+              <div class="step-desc">O arquivo HTML gerado abre no navegador. Pode ajustar seções, cores ou análises antes de enviar ao cliente.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag" style="background:var(--blue-dim);color:var(--blue)">Skill</span>
+          <span class="card-title">Análise completa do perfil — Skill analise-instagram</span>
+        </div>
+        <div class="card-body">
+          Anexe analise-instagram.skill + forneça o link do perfil. Acessa via browser, analisa 20-30 posts, gera .docx com ranking, padrões, recomendações + 3 roteiros de reels e 2 carrosséis baseados nos top performers.
+          <br><br>
+          <strong style="color:var(--text)">Atenção:</strong> métricas públicas só (curtidas e comentários). Para alcance e salvamentos, forneça dados do Meta Business Suite manualmente.
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-header">
+        <h2 class="section-title">Skills (.skill)</h2>
+        <span class="section-badge tag" style="background:var(--green-dim);color:var(--green)">arquivos do Google Drive</span>
+      </div>
+
+      <p style="font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.7">
+        Arraste o arquivo .skill para o chat antes de começar a tarefa. Ele carrega as instruções completas direto no Claude. Disponíveis no Google Drive compartilhado.
+      </p>
+
+      <div class="skill-card">
+        <div class="skill-icon" style="background:var(--purple-dim)">🎬</div>
+        <div class="skill-content">
+          <div class="skill-name">roteiro-pauta-quente.skill</div>
+          <div class="skill-desc">Pesquisa tendências do nicho, seleciona a melhor pauta e entrega roteiro completo em .docx. Usa web search.</div>
+          <div class="skill-meta">
+            <span class="chip">web search</span>
+            <span class="chip">entrega .docx</span>
+            <span class="chip">1× por ciclo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon" style="background:var(--coral-dim)">🧲</div>
+        <div class="skill-content">
+          <div class="skill-name">hooks-magneticos.skill</div>
+          <div class="skill-desc">Gera hooks por intenção: Atração, Autoridade, Conexão, Venda. 5 por categoria. Também faz teste A/B e mini-roteiro.</div>
+          <div class="skill-meta">
+            <span class="chip">5 por categoria</span>
+            <span class="chip">teste A/B</span>
+            <span class="chip">qualquer nicho</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon" style="background:var(--green-dim)">🖼️</div>
+        <div class="skill-content">
+          <div class="skill-name">carrossel-instagram.skill</div>
+          <div class="skill-desc">Gera carrossel HTML interativo com slides exportáveis. Sistema de cores derivado da marca, tipografia Google Fonts, barra de progresso e seta de swipe.</div>
+          <div class="skill-meta">
+            <span class="chip">HTML exportável</span>
+            <span class="chip">4:5</span>
+            <span class="chip">7 slides padrão</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon" style="background:var(--blue-dim)">✂️</div>
+        <div class="skill-content">
+          <div class="skill-name">cortes-de-video.skill</div>
+          <div class="skill-desc">Recebe vídeo, transcreve com Whisper, corta em .mp4 via ffmpeg e entrega cada corte com hook sugerido e dicas de edição.</div>
+          <div class="skill-meta">
+            <span class="chip">ffmpeg</span>
+            <span class="chip">entrega .mp4</span>
+            <span class="chip">20-40s ideal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon" style="background:var(--teal-dim)">📊</div>
+        <div class="skill-content">
+          <div class="skill-name">dashboard-metricas.skill</div>
+          <div class="skill-desc">Transforma dados e prints de insights em relatório HTML com gráficos Chart.js, análise cruzada e recomendações.</div>
+          <div class="skill-meta">
+            <span class="chip">HTML interativo</span>
+            <span class="chip">Chart.js</span>
+            <span class="chip">IG / TikTok / YT</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon" style="background:var(--accent-dim)">🔍</div>
+        <div class="skill-content">
+          <div class="skill-name">analise-instagram.skill</div>
+          <div class="skill-desc">Acessa perfil via browser, analisa 20-30 posts, gera .docx com ranking + insights + 3 roteiros de reels e 2 carrosséis.</div>
+          <div class="skill-meta">
+            <span class="chip">entrega .docx</span>
+            <span class="chip">cria conteúdo</span>
+            <span class="chip">1× por mês</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon" style="background:var(--purple-dim)">✍️</div>
+        <div class="skill-content">
+          <div class="skill-name">avoid-ai-writing.skill</div>
+          <div class="skill-desc">Detecta e remove 50+ padrões de escrita artificial. Audita, reescreve e faz segunda auditoria. Use em todo texto antes de publicar.</div>
+          <div class="skill-meta">
+            <span class="chip">50+ padrões</span>
+            <span class="chip">auditoria dupla</span>
+            <span class="chip">sempre</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon" style="background:var(--green-dim)">🔗</div>
+        <div class="skill-content">
+          <div class="skill-name">link-in-bio.skill</div>
+          <div class="skill-desc">Cria página HTML de link in bio completa, responsiva, com imagens em base64. Hospedagem grátis via Netlify Drop.</div>
+          <div class="skill-meta">
+            <span class="chip">HTML único</span>
+            <span class="chip">Netlify Drop</span>
+            <span class="chip">qualquer nicho</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANCO DE PROMPTS -->
+    <section id="prompts">
+      <div class="section-header">
+        <h2 class="section-title">Banco de prompts</h2>
+        <span class="section-badge tag" style="background:var(--blue-dim);color:var(--blue)">sem arquivo · cola direto</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <span class="tag" style="background:var(--green-dim);color:var(--green)">@catiacreator</span>
+          </div>
+          <div class="card-title" style="margin-bottom:8px">Ideias explosivas</div>
+          <div class="card-body">Analisa 10 tendências e cria 5 ideias curtas com alto potencial de partilha.</div>
+          <div class="prompt-block" style="margin-top:10px">
+            <div class="prompt-text" style="font-size:12px">"És um estratega especializado em crescimento rápido. Analisa as 10 tendências mais virais em <mark>[nicho]</mark> e cria 5 ideias curtas e explosivas com alto potencial de partilha. Sê específico e prático."</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="tag" style="background:var(--coral-dim);color:var(--coral)">@catiacreator</span>
+          </div>
+          <div class="card-title" style="margin-bottom:8px">CTAs que movem</div>
+          <div class="card-body">10 CTAs curtos e criativos com gatilhos de curiosidade e ação imediata.</div>
+          <div class="prompt-block" style="margin-top:10px">
+            <div class="prompt-text" style="font-size:12px">"Cria 10 CTAs curtos, criativos e diretos que incentivam comentários ou guardados sobre <mark>[tema]</mark>. Sem frases genéricas. Usa gatilhos de curiosidade e ação imediata."</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="tag" style="background:var(--purple-dim);color:var(--purple)">@catiacreator</span>
+          </div>
+          <div class="card-title" style="margin-bottom:8px">Carrossel irresistível</div>
+          <div class="card-body">5 dicas práticas e pouco conhecidas. Cada dica máximo 12 palavras. Impossível de não guardar.</div>
+          <div class="prompt-block" style="margin-top:10px">
+            <div class="prompt-text" style="font-size:12px">"Lista 5 dicas práticas e pouco conhecidas sobre <mark>[tema]</mark>. Cada dica: máximo 12 palavras, clara e fácil de aplicar. O objetivo é um carrossel impossível de não guardar."</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="tag" style="background:var(--teal-dim);color:var(--teal)">@catiacreator</span>
+          </div>
+          <div class="card-title" style="margin-bottom:8px">Frases que comunicam resultado</div>
+          <div class="card-body">5 frases curtas com prova social e curiosidade. Máximo 10 palavras. Para texto em vídeo.</div>
+          <div class="prompt-block" style="margin-top:10px">
+            <div class="prompt-text" style="font-size:12px">"Pega neste resultado <mark>[resultado]</mark> e cria 5 frases curtas com prova social e curiosidade para texto em vídeo. Máximo 10 palavras. Impacto imediato."</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- XQUADS -->
+    <section id="xquads">
+      <div class="section-header">
+        <h2 class="section-title">Xquads — agentes especializados</h2>
+        <span class="section-badge tag" style="background:var(--purple-dim);color:var(--purple)">sowsales.com.br/xquads</span>
+      </div>
+
+      <p style="font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.7">
+        Para cada situação, ative o agente certo. Os mais úteis para social media estão destacados.
+      </p>
+
+      <div class="squads-grid">
+        <div class="squad-card" style="border-color:rgba(201,169,110,0.25)">
+          <div class="squad-name" style="color:var(--accent)">⭐ Copy Squad</div>
+          <div class="squad-desc">22 copywriters lendários. Gary Halbert, Eugene Schwartz, David Ogilvy. Direct response, hooks, cartas de vendas.</div>
+          <div class="squad-agents">23 agentes · quando: qualquer copy de alto impacto</div>
+        </div>
+
+        <div class="squad-card" style="border-color:rgba(201,169,110,0.25)">
+          <div class="squad-name" style="color:var(--accent)">⭐ Hormozi Squad</div>
+          <div class="squad-desc">Frameworks de Alex Hormozi. Offers, leads, hooks, conteúdo, lançamento, escala.</div>
+          <div class="squad-agents">16 agentes · quando: estratégia de oferta e conteúdo de vendas</div>
+        </div>
+
+        <div class="squad-card" style="border-color:rgba(201,169,110,0.25)">
+          <div class="squad-name" style="color:var(--accent)">⭐ Traffic Masters</div>
+          <div class="squad-desc">16 especialistas em tráfego pago. Facebook, Meta Ads, creative analysis, scaling, tracking.</div>
+          <div class="squad-agents">16 agentes · quando: campanha Meta Ads para clientes</div>
+        </div>
+
+        <div class="squad-card">
+          <div class="squad-name">Brand Squad</div>
+          <div class="squad-desc">10 pensadores de branding. David Aaker, Marty Neumeier, Donald Miller. Posicionamento, identidade.</div>
+          <div class="squad-agents">15 agentes · quando: construir ou revisar identidade de marca</div>
+        </div>
+
+        <div class="squad-card">
+          <div class="squad-name">Storytelling Squad</div>
+          <div class="squad-desc">12 mestres do storytelling. Narrativa pessoal, business storytelling, pitching.</div>
+          <div class="squad-agents">12 agentes · quando: roteiro com arco narrativo forte</div>
+        </div>
+
+        <div class="squad-card">
+          <div class="squad-name">Data Squad</div>
+          <div class="squad-desc">7 estrategistas data-driven. Analytics, growth, community, customer success.</div>
+          <div class="squad-agents">7 agentes · quando: análise de dados e crescimento</div>
+        </div>
+
+        <div class="squad-card">
+          <div class="squad-name">Advisory Board</div>
+          <div class="squad-desc">Ray Dalio, Naval Ravikant, Peter Thiel, Simon Sinek. Estratégia e decisões difíceis.</div>
+          <div class="squad-agents">11 agentes · quando: decisão estratégica para o negócio</div>
+        </div>
+
+        <div class="squad-card">
+          <div class="squad-name">C-Level Squad</div>
+          <div class="squad-desc">CEO, CMO, COO virtuais. Estratégia, marketing e operações para o seu negócio.</div>
+          <div class="squad-agents">6 agentes · quando: pensar o negócio de social media</div>
+        </div>
+      </div>
+
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:14px 18px;margin-top:16px;font-size:12.5px;color:var(--muted);line-height:1.7">
+        <strong style="color:var(--text)">Como usar:</strong> acesse <span style="color:var(--accent)">sowsales.com.br/xquads</span>, vá em Agentes, clique no agente que quer ativar e copie as instruções da bio. Cole como system prompt ou contexto inicial numa conversa nova.
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  // ── TASKS DO CICLO ──────────────────────────────────────────
+  const CYCLE_TASKS = ['t1','t2','t3','t4','t5','t6','t7','t8','t9','t10'];
+  const CYCLE_KEY = 'operacional_tasks';
+
+  function loadTasks() {
+    const saved = JSON.parse(localStorage.getItem(CYCLE_KEY) || '{}');
+    CYCLE_TASKS.forEach(id => { if (saved[id]) applyDone(id, true); });
+    updateProgress();
+  }
+
+  function toggleTask(id) {
+    const saved = JSON.parse(localStorage.getItem(CYCLE_KEY) || '{}');
+    saved[id] = !saved[id];
+    localStorage.setItem(CYCLE_KEY, JSON.stringify(saved));
+    applyDone(id, saved[id]);
+    updateProgress();
+  }
+
+  function applyDone(id, done) {
+    const row = document.getElementById(id);
+    const chk = document.getElementById('chk-' + id);
+    if (!row || !chk) return;
+    row.classList.toggle('done', done);
+    chk.innerHTML = done ? '✓' : '';
+  }
+
+  function updateProgress() {
+    const saved = JSON.parse(localStorage.getItem(CYCLE_KEY) || '{}');
+    const done = CYCLE_TASKS.filter(id => saved[id]).length;
+    const pct = Math.round((done / CYCLE_TASKS.length) * 100);
+    const bar = document.getElementById('progress-bar');
+    const label = document.getElementById('progress-label');
+    if (bar) bar.style.width = pct + '%';
+    if (label) {
+      if (done === CYCLE_TASKS.length) {
+        label.textContent = '✓ Ciclo completo! Clique em "Novo ciclo" para reiniciar.';
+        label.style.color = 'var(--green)';
+      } else {
+        label.textContent = done + ' de ' + CYCLE_TASKS.length + ' tarefas concluídas';
+        label.style.color = '';
+      }
+    }
+  }
+
+  function resetCycle() {
+    if (!confirm('Reiniciar o ciclo? Todas as tarefas voltam para pendente.')) return;
+    localStorage.removeItem(CYCLE_KEY);
+    CYCLE_TASKS.forEach(id => applyDone(id, false));
+    updateProgress();
+  }
+
+  // ── COPY PROMPT ─────────────────────────────────────────────
+  function copyText(btn) {
+    const block = btn.closest('.prompt-block');
+    const text = block.querySelector('.prompt-text');
+    const clean = text.innerText.replace(/\n/g, ' ').trim();
+    navigator.clipboard.writeText(clean).then(() => {
+      btn.textContent = 'Copiado!';
+      setTimeout(() => btn.textContent = 'Copiar', 2000);
+    });
+  }
+
+  // ── ROTEIROS ─────────────────────────────────────────────────
+  const ROTEIROS_KEY = 'operacional_roteiros';
+  const TASK_LABELS = ['Roteiro escrito', 'Hook aprovado', 'Arte / edição feita', 'Legenda pronta', 'Agendado / postado'];
+  let editingId = null;
+  let currentFilter = 'todos';
+
+  function getRoteiros() {
+    return JSON.parse(localStorage.getItem(ROTEIROS_KEY) || '[]');
+  }
+
+  function saveRoteiros(list) {
+    localStorage.setItem(ROTEIROS_KEY, JSON.stringify(list));
+  }
+
+  function newRoteiro() {
+    editingId = null;
+    document.getElementById('r-titulo').value = '';
+    document.getElementById('r-perfil').value = 'Agrocarnes';
+    document.getElementById('r-formato').value = 'Reel';
+    document.getElementById('r-data').value = '';
+    document.getElementById('r-texto').value = '';
+    document.getElementById('modal-title-display').textContent = 'Novo roteiro';
+    renderModalTasks({});
+    openModal();
+  }
+
+  function editRoteiro(id) {
+    const list = getRoteiros();
+    const r = list.find(x => x.id === id);
+    if (!r) return;
+    editingId = id;
+    document.getElementById('r-titulo').value = r.titulo || '';
+    document.getElementById('r-perfil').value = r.perfil || 'Agrocarnes';
+    document.getElementById('r-formato').value = r.formato || 'Reel';
+    document.getElementById('r-data').value = r.data || '';
+    document.getElementById('r-texto').value = r.texto || '';
+    document.getElementById('modal-title-display').textContent = 'Editar roteiro';
+    renderModalTasks(r.tasks || {});
+    openModal();
+  }
+
+  function renderModalTasks(tasks) {
+    const container = document.getElementById('modal-tasks');
+    container.innerHTML = '';
+    TASK_LABELS.forEach((label, i) => {
+      const key = 'task_' + i;
+      const done = tasks[key] || false;
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border)';
+      row.innerHTML = `
+        <div id="mt-chk-${i}" style="width:16px;height:16px;border-radius:4px;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;cursor:pointer;transition:all 0.15s;${done ? 'background:var(--green);border-color:var(--green);color:#fff' : ''}" onclick="toggleModalTask(${i})">${done ? '✓' : ''}</div>
+        <span style="font-size:12.5px;color:var(--muted);${done ? 'text-decoration:line-through' : ''}" id="mt-label-${i}">${label}</span>
+      `;
+      container.appendChild(row);
+    });
+  }
+
+  function toggleModalTask(i) {
+    const chk = document.getElementById('mt-chk-' + i);
+    const lbl = document.getElementById('mt-label-' + i);
+    const isDone = chk.innerHTML === '✓';
+    chk.innerHTML = isDone ? '' : '✓';
+    chk.style.background = isDone ? '' : 'var(--green)';
+    chk.style.borderColor = isDone ? 'var(--border2)' : 'var(--green)';
+    chk.style.color = isDone ? '' : '#fff';
+    lbl.style.textDecoration = isDone ? '' : 'line-through';
+  }
+
+  function getModalTaskState() {
+    const tasks = {};
+    TASK_LABELS.forEach((_, i) => {
+      tasks['task_' + i] = document.getElementById('mt-chk-' + i).innerHTML === '✓';
+    });
+    return tasks;
+  }
+
+  function saveRoteiro() {
+    const titulo = document.getElementById('r-titulo').value.trim();
+    if (!titulo) { alert('Dê um título ao roteiro.'); return; }
+    const list = getRoteiros();
+    const entry = {
+      id: editingId || Date.now().toString(),
+      titulo,
+      perfil: document.getElementById('r-perfil').value,
+      formato: document.getElementById('r-formato').value,
+      data: document.getElementById('r-data').value,
+      texto: document.getElementById('r-texto').value,
+      tasks: getModalTaskState(),
+      updatedAt: new Date().toISOString()
+    };
+    if (editingId) {
+      const idx = list.findIndex(x => x.id === editingId);
+      if (idx > -1) list[idx] = entry;
+    } else {
+      list.unshift(entry);
+    }
+    saveRoteiros(list);
+    closeModal();
+    renderRoteiros();
+  }
+
+  function deleteRoteiro(id) {
+    if (!confirm('Apagar este roteiro?')) return;
+    const list = getRoteiros().filter(x => x.id !== id);
+    saveRoteiros(list);
+    renderRoteiros();
+  }
+
+  function toggleRoteiroTask(roteiroId, taskKey) {
+    const list = getRoteiros();
+    const r = list.find(x => x.id === roteiroId);
+    if (!r) return;
+    r.tasks = r.tasks || {};
+    r.tasks[taskKey] = !r.tasks[taskKey];
+    saveRoteiros(list);
+    renderRoteiros();
+  }
+
+  function filterRoteiros(val) {
+    currentFilter = val;
+    renderRoteiros();
+  }
+
+  function getPerfilColor(perfil) {
+    if (perfil === 'Agrocarnes') return 'var(--accent)';
+    if (perfil === 'O Tropeiro') return 'var(--blue)';
+    return 'var(--purple)';
+  }
+
+  function getFormatoColor(formato) {
+    if (formato === 'Reel') return { bg: 'var(--purple-dim)', c: 'var(--purple)' };
+    if (formato === 'Carrossel') return { bg: 'var(--green-dim)', c: 'var(--green)' };
+    if (formato === 'Story') return { bg: 'var(--teal-dim)', c: 'var(--teal)' };
+    return { bg: 'var(--blue-dim)', c: 'var(--blue)' };
+  }
+
+  function renderRoteiros() {
+    const list = getRoteiros();
+    const filtered = currentFilter === 'todos' ? list : list.filter(r => r.perfil === currentFilter);
+    const container = document.getElementById('roteiros-list');
+    if (!container) return;
+
+    if (filtered.length === 0) {
+      container.innerHTML = '<div class="empty-state">Nenhum roteiro ainda. Clique em "+ Novo roteiro" para começar.</div>';
+      return;
+    }
+
+    container.innerHTML = filtered.map(r => {
+      const tasks = r.tasks || {};
+      const doneTasks = TASK_LABELS.filter((_, i) => tasks['task_' + i]).length;
+      const pct = Math.round((doneTasks / TASK_LABELS.length) * 100);
+      const fc = getFormatoColor(r.formato);
+      const preview = (r.texto || '').slice(0, 120) + ((r.texto || '').length > 120 ? '...' : '');
+      const dataFmt = r.data ? new Date(r.data + 'T12:00:00').toLocaleDateString('pt-BR', { day:'2-digit', month:'short' }) : '';
+
+      return `
+        <div class="roteiro-card">
+          <div class="roteiro-header">
+            <span style="width:8px;height:8px;border-radius:50%;background:${getPerfilColor(r.perfil)};flex-shrink:0"></span>
+            <span class="roteiro-title">${r.titulo}</span>
+            <span class="tag" style="background:${fc.bg};color:${fc.c};font-size:10px;padding:2px 8px">${r.formato}</span>
+          </div>
+          <div class="roteiro-meta">
+            <span>${r.perfil}</span>
+            ${dataFmt ? `<span>📅 ${dataFmt}</span>` : ''}
+            <span style="color:${pct === 100 ? 'var(--green)' : 'var(--muted)'}">${doneTasks}/${TASK_LABELS.length} tasks ${pct === 100 ? '✓' : ''}</span>
+          </div>
+          ${preview ? `<div class="roteiro-preview">${preview}</div>` : ''}
+          <div class="roteiro-tasks-mini">
+            ${TASK_LABELS.map((label, i) => {
+              const key = 'task_' + i;
+              const done = tasks[key];
+              return `<span class="rtask-pill ${done ? 'done' : ''}" onclick="toggleRoteiroTask('${r.id}','${key}')">${label}</span>`;
+            }).join('')}
+          </div>
+          <div class="roteiro-actions">
+            <button class="btn-sm" onclick="editRoteiro('${r.id}')">Editar</button>
+            <button class="btn-sm danger" onclick="deleteRoteiro('${r.id}')">Apagar</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function openModal() {
+    const modal = document.getElementById('roteiro-modal');
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('roteiro-modal').style.display = 'none';
+    document.body.style.overflow = '';
+  }
+
+  // Fechar modal clicando fora
+  document.getElementById('roteiro-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // ── NAV HIGHLIGHT ────────────────────────────────────────────
+  const sections = document.querySelectorAll('section[id]');
+  const navItems = document.querySelectorAll('.nav-item');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navItems.forEach(item => item.classList.remove('active'));
+        const active = document.querySelector(`.nav-item[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.2 });
+  sections.forEach(s => observer.observe(s));
+
+  // ── INIT ─────────────────────────────────────────────────────
+  loadTasks();
+  renderRoteiros();
+</script>
+
+</body>
+</html>
